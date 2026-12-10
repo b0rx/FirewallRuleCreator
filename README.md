@@ -1,42 +1,29 @@
-
-
 # FirewallRuleCreator
 
-**FirewallRuleCreator** is a simple and fast Windows tool that allows you to quickly add or remove firewall rules for multiple applications without manually navigating through advanced Windows firewall settings.
+**FirewallRuleCreator** is a portable Windows app for creating firewall rules in bulk and cleaning up existing rules. Both tasks are available in a single dark interface.
 
 ## Features
-- Block or allow connections for any `.exe` file  
-- Supports **inbound**, **outbound**, or **both** directions  
-- Choose profiles: **Domain, Private, Public**  
-- **Folder scanning** in the background to find all `.exe` files (UI doesn't freeze)  
-- **Multiple selection** of `.exe` files for batch processing  
-- **Batch removal**: Select multiple rows in the list to remove them all at once  
-- **Direct editing** of rule names directly in the table  
-- **Auto-renaming** of duplicate `.exe` files with `_2`, `_3`, etc. (highlighted in yellow)  
-- **Completely new modern Dark UI** using `PySide6`  
-- Auto-requests Administrator privileges on startup  
-- No installation required just run the `.exe`  
+
+- **Batch creation:** Add individual `.exe` files or scan a folder in the background. Search the list by executable or rule name, then choose which applications to process.
+- **Rule management:** Browse and search inbound and outbound Windows Firewall rules. Edit, enable, disable, or delete multiple local rules at once.
+- **Cleanup filters:** Find rules that point to missing programs, show disabled rules, or review duplicates grouped by matching actions and conditions. Select the entries you want to remove and delete them together.
+- **Customizable columns:** Right-click a column header to choose which details to show. Icons flag missing programs and disabled rules. **Added date** shows when a local rule was added if its creation event is still available.
 
 ## Download & Installation
-1. **Download** `FirewallRuleCreator.exe` from the [Releases](https://github.com/b0rx/FirewallRuleCreator/releases) page.  
-2. Run the `.exe` **No installation required.**  
+
+Download `FirewallRuleCreator.exe` from [GitHub Releases](https://github.com/b0rx/FirewallRuleCreator/releases). Run the EXE and approve the Windows administrator prompt. No installation is required.
 
 ## How to Use
-1. Open the program (it will automatically ask for admin rights).  
-2. Click **"Select Multiple EXEs"** or **"Select Folder"** to add files to your list.  
-3. Select the files you want to process, or use **"Remove Selected"** to clean up the list.  
-4. Choose your **Rule Settings** on the right panel (Action, Direction, Profiles).  
-5. Click **"Create Rules"** Done.
 
-## Building from Source
-If you want to modify or compile the program yourself, follow these steps:
+1. Open **Create Rules** and click **Select Multiple EXEs** or **Select Folder**.
+2. Select the applications and edit their rule names if needed. Choose **Allow** or **Block**, the direction, the network profiles, and the protocol. Click **Create Rules** to apply your settings.
+3. To review existing rules, open **Windows Firewall Rules**. Use the search box or a filter such as **Show missing only**, select the rules you want to manage, and choose an action from the right-click menu or the buttons on the right.
 
-### Install Dependencies:
-```bash
-pip install PySide6
-```
+## Run from Source
 
-### Run the Program:
-```bash
+Open a terminal in the project folder on Windows and run:
+
+```powershell
+python -m pip install PySide6
 python main.py
 ```
